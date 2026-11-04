@@ -84,7 +84,7 @@
   --font-*: initial;
   --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
   --font-body: var(--font-manrope), system-ui, sans-serif;
-  --font-accent: var(--font-cookie), "Brush Script MT", cursive;
+  --font-accent: var(--font-caveat), "Segoe Print", cursive;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --font-weight-*: initial;
@@ -231,14 +231,14 @@
   }
 
   /*
-   * Palabra de énfasis dentro de titulares: Cookie (caligráfica), azul; el segundo énfasis, en rojo.
+   * Palabra de énfasis dentro de titulares: Caveat (manuscrita), azul; el segundo énfasis, en rojo.
    * Su altura de x es menor que la de Fredoka: se compensa ópticamente.
    */
   em.accent,
   .accent {
-    /* Cookie tiene ojo pequeño: se compensa el tamaño para igualar a Fredoka */
+    /* Caveat tiene ojo pequeño: se compensa el tamaño para igualar a Fredoka */
     font-family: var(--font-accent);
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-semibold);
     font-style: normal;
     font-size: 1.32em;
     line-height: 0.9;

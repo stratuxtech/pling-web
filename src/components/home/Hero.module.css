@@ -46,7 +46,7 @@
 }
 
 /*
- * El rotador continúa la frase en la tipografía de énfasis (Cookie), en Rojo
+ * El rotador continúa la frase en la tipografía de énfasis (Caveat), en Rojo
  * Pling: es el segundo énfasis. Grande: su tamaño sigue al ancho de la columna
  * (cqi) y las frases largas ocupan dos líneas; la celda mide siempre lo que la
  * frase más alta, así nada salta.
@@ -55,7 +55,7 @@
   margin-top: -1.25rem;
   width: 100%;
   font-family: var(--font-accent);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-semibold);
   font-size: clamp(2.75rem, 12cqi, 5.25rem);
   line-height: 0.98;
   color: var(--color-coral);

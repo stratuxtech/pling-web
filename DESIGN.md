@@ -35,7 +35,7 @@ Los valores por defecto de Tailwind están anulados (`--color-*: initial`); solo
 |---|---|---|---|
 | Fredoka | `font-display` | **500** (`--font-weight-title`), 600 | Titulares, cifras, títulos de tarjeta en Medium 500; SemiBold 600 **solo** en botones y controles. Nunca bold. |
 | Manrope | `font-body` | 400, 500, 700 | Párrafos, chips, etiquetas; 700 solo en `<strong>` (marca `**frase**` vía `<Rich>`) |
-| Cookie | `font-accent` | 400 | Palabra de énfasis dentro del titular (`<Accent>`, clase `.accent`, 1.32em). Primer énfasis Azul Pling, segundo Rojo Pling (`accent2` / `red`). **Sin subrayado.** |
+| Caveat | `font-accent` | 400 | Palabra de énfasis dentro del titular (`<Accent>`, clase `.accent`, 1.32em). Primer énfasis Azul Pling, segundo Rojo Pling (`accent2` / `red`). **Sin subrayado.** |
 | JetBrains Mono | `font-mono` | 400, 500 | Solo códigos físicos (`#A1B2`) |
 
 - **Escala M3 web:** display 57/45/36, headline 32/28/24, title 22/16/14, body 16/14/12, label 14/12/11.

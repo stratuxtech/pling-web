@@ -136,7 +136,7 @@ export default function SistemaPage() {
         </h1>
         <p className="max-w-prose text-body-lg text-on-surface-variant">
           Sistema de diseño: tokens Material Design 3 Light, tipografías de marca y el fondo vivo
-          de Pling. Titulares en Fredoka Medium, énfasis en Cookie (azul; el segundo, en rojo), sin subrayado.
+          de Pling. Titulares en Fredoka Medium, énfasis en Caveat (azul; el segundo, en rojo), sin subrayado.
           Esta hoja solo sirve para validar el sistema; no es una página del sitio.
         </p>
       </header>
@@ -212,7 +212,7 @@ export default function SistemaPage() {
             <span className="text-label-md font-medium text-on-surface-variant">
               accent
               <br />
-              Cookie Regular 400 · 1.32em · azul / segundo énfasis rojo
+              Caveat SemiBold 600 · 1.32em · azul / segundo énfasis rojo
             </span>
             <span className="text-headline-lg font-display font-title text-on-surface">Una compradora, <em className="accent text-primary">un paquete.</em> <em className="accent text-coral">Siempre.</em></span>
           </li>

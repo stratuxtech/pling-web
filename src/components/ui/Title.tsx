@@ -31,7 +31,7 @@ export function Title({ as: Tag = "h2", parts, className = "", id }: { as?: Leve
   );
 }
 
-/** Palabra de énfasis en la tipografía caligráfica (Cookie). Azul por defecto; `red` para el segundo énfasis. */
+/** Palabra de énfasis en la tipografía caligráfica (Caveat). Azul por defecto; `red` para el segundo énfasis. */
 export function Accent({ children, red = false }: { children: React.ReactNode; red?: boolean }) {
   return <em className={`accent ${red ? styles.accentRed : styles.accent}`}>{children}</em>;
 }

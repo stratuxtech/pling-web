@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Cookie, JetBrains_Mono } from "next/font/google";
+import { Caveat, JetBrains_Mono } from "next/font/google";
 
 /* Subconjuntos latinos en WOFF2 generados desde public/fonts (solo los pesos en uso). */
 
@@ -25,11 +25,11 @@ export const manrope = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-/** Énfasis dentro de titulares: Cookie (caligráfica), decisión del cliente 2026-10-17. */
-export const cookie = Cookie({
+/** Énfasis dentro de titulares: Caveat (manuscrita), decisión del cliente 2026-11-04 (antes Cookie). */
+export const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-cookie",
+  weight: ["600"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -41,4 +41,4 @@ export const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-export const fontVariables = [fredoka.variable, manrope.variable, cookie.variable, jetbrains.variable].join(" ");
+export const fontVariables = [fredoka.variable, manrope.variable, caveat.variable, jetbrains.variable].join(" ");

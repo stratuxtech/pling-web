@@ -1,0 +1,114 @@
+.page {
+  max-width: var(--container-content);
+  margin: 0 auto;
+  padding: 7rem var(--gutter) 0;
+}
+
+.header {
+  max-width: 48rem;
+  margin: 3rem 0 2.5rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .title {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+  }
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 52rem;
+  font-size: var(--text-body-lg);
+  line-height: 1.7;
+  color: var(--color-on-surface-variant);
+}
+
+.prose h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  font-size: var(--text-headline-sm);
+  line-height: var(--text-headline-sm--line-height);
+  color: var(--color-on-surface);
+}
+
+.prose h3 {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg--line-height);
+  color: var(--color-on-surface);
+}
+
+.prose strong {
+  color: var(--color-on-surface);
+}
+
+.prose a {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prose ul,
+.prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--color-primary);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--text-body-md);
+  line-height: 1.55;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+
+.tableWrap th {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface);
+  background: var(--color-primary-50);
+}
+
+.tableWrap tr:last-child td {
+  border-bottom: 0;
+}

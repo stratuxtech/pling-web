@@ -21,7 +21,7 @@ export type Img = { src: string; alt: string; width: number; height: number; cre
 
 export const brand = {
   name: "Pling!",
-  tagline: "Vende en vivo. Cobra seguro. Entrega en orden.",
+  tagline: "Vende por Live. Cobra seguro. Entrega en orden.",
   logo: {
     /** Versión principal bicolor (campana y "!" coral + "Pling" azul). */
     color: { src: "/logo/LOGO.png", width: 300, height: 98, alt: "Pling!" },
@@ -43,9 +43,9 @@ export const contact = {
 } as const;
 
 export const parent = {
-  name: "Growiststech",
+  name: "Growists",
   url: "https://growists.com",
-  credit: "Pling ha sido creado por Growiststech",
+  credit: "Desarrollado por Growists",
   logo: PENDIENTE as Pendiente,
 } as const;
 
@@ -55,7 +55,7 @@ export const socials = [
   { id: "facebook", label: "Facebook", handle: "Pling", href: "https://www.facebook.com/profile.php?id=61582195003831" },
 ] as const;
 
-export const demoUrl = "https://blink.demo.growists.com";
+export const demoUrl = "https://pling-demo.growists.com/";
 
 /** Dominio público del sitio (SEO, sitemap, Open Graph). Cambiar al dominio final cuando exista. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pling-web.vercel.app";
@@ -71,6 +71,7 @@ export const routes = {
   faq: "/faq",
   contacto: "/contacto",
   privacidad: "/politicas-de-privacidad",
+  terminos: "/terminos-de-servicio",
 } as const;
 
 export type Action =
@@ -153,7 +154,7 @@ export const businessModel = {
   tariffs: {
     default: "pionera" as TariffId,
     options: [
-      { id: "pionera", label: "Tienda Pionera" },
+      { id: "pionera", label: "Acceso anticipado" },
       { id: "estandar", label: "Estándar" },
     ] as { id: TariffId; label: string }[],
     /** Ejemplo de 04: "Bs 180 al mes · 72 prendas por semana · Desde Bs X por prenda". */
@@ -172,7 +173,7 @@ export const businessModel = {
     /** Qué diferencia a cada tarifa (borrador). */
     notes: {
       pionera: "Para las primeras tiendas que confían en Pling: precio preferente mientras sigas activa.",
-      estandar: "La tarifa general para cualquier tienda que vende en vivo.",
+      estandar: "La tarifa general para cualquier tienda que vende por Live.",
     } as Record<TariffId, string>,
   },
 };
@@ -185,7 +186,7 @@ export type TariffId = "pionera" | "estandar";
  */
 export const calculator = {
   ejemplo: true,
-  disclaimer: "Cálculo orientativo con tarifas y tiempos de ejemplo, pendientes de confirmar.",
+  disclaimer: "Cálculo orientativo con tarifas y tiempos de ejemplo",
   inputs: {
     lives: { label: "Lives por semana", min: 1, max: 14, step: 1, default: 4, unit: "lives" },
     prendas: { label: "Prendas por live", min: 5, max: 150, step: 5, default: 30, unit: "prendas" },
@@ -299,7 +300,7 @@ export const modal = {
 export const ctaFinal = {
   subline: "Cómo funciona Pling paso a paso",
   /** Título: el tagline de marca; segundo énfasis en rojo (regla de titulares). */
-  title: { lead: "Vende en vivo.", accent: "Cobra seguro.", accent2: "Entrega en orden." },
+  title: { lead: "Vende por Live.", accent: "Cobra seguro.", accent2: "Entrega en orden." },
   text: "Así se ve un día con Pling, de la primera prenda cargada al último paquete entregado.",
   primary: ctas.quiero,
   secondary: ctas.probarDemo,
@@ -330,29 +331,22 @@ export const footer = {
     { label: "Nosotros", href: routes.nosotros },
     { label: "Filosofía", href: routes.filosofia },
     { label: "FAQ", href: routes.faq },
-    { label: "Políticas de privacidad", href: routes.privacidad },
+    { label: "Política de privacidad", href: routes.privacidad },
+    { label: "Términos de servicio", href: routes.terminos },
   ],
   description: "Pling ordena todo lo que pasa detrás de tu live: cada prenda con su código, cada cobro QR validado con el banco y cada paquete con su compradora.",
   contactTitle: "Contacto",
   bigLink: { label: "Adquirir Pling", hoverLabel: "Hablemos por WhatsApp" },
   copyright: "© 2026 Pling. Todos los derechos reservados.",
-  credit: { prefix: "Pling ha sido creado por", label: "Growiststech", href: parent.url },
+  credit: { prefix: "Desarrollado por", label: "Growists", href: parent.url },
 } as const;
 
 /* ──────────────────────── 6. Contenido por página ─────────────────── */
 
 export const stores = [
   { name: "Lemak Boutique", real: true, source: "https://www.tiktok.com/@lemakboutique", logo: PENDIENTE as Pendiente },
-  { name: "EcoArmario", real: true, logo: PENDIENTE as Pendiente },
-  /* Ficticias temporales (04 §6.3) hasta tener autorización de tiendas reales. */
-  { name: "Boutique Aurora", real: false },
-  { name: "Percha Viva", real: false },
-  { name: "Closet Norte", real: false },
-  { name: "Moda Lila", real: false },
-  { name: "Ropero 21", real: false },
-  { name: "Vitrina Sol", real: false },
-  { name: "Armario Lunar", real: false },
-  { name: "Tienda Coral", real: false },
+  { name: "LaRecolecta", real: true },
+  { name: "Dialcruz", real: true },
 ] as const;
 
 export const home = {
@@ -421,7 +415,7 @@ export const home = {
       {
         id: "durante",
         label: "En el live",
-        title: "Vende en vivo. Cobra seguro.",
+        title: "Vende por Live. Cobra seguro.",
         text: "Muestras la prenda, dices su código y la compradora la reserva. Durante 5 minutos es suya mientras paga por QR, y el banco confirma el pago en tiempo real.",
         points: ["Reserva de 5 minutos por prenda", "QR validado con el banco, sin comprobantes falsos", "El dinero va directo a tu cuenta"],
         img: screens.emisionCatalogo,
@@ -515,7 +509,7 @@ export const ahorroPage = {
 export const nosotrosPage = {
   meta: {
     title: "Nosotros",
-    description: "Pling nace en Bolivia para ordenar todo lo que pasa detrás del live: código por prenda, cobro verificado por banco y envíos en orden. Creado por Growiststech.",
+    description: "Pling nace en Bolivia para ordenar todo lo que pasa detrás del live: código por prenda, cobro verificado por banco y envíos en orden. Creado por Growists.",
   },
   breadcrumbs: [
     { label: "Inicio", href: routes.home },
@@ -532,7 +526,7 @@ export const nosotrosPage = {
   },
   mision: {
     title: "Misión",
-    text: "Dar a cada vendedora de TikTok Live un sistema simple para **cobrar seguro, saber dónde está cada prenda y entregar a tiempo**, sin cuadernos ni capturas.",
+    text: "Dar a cada vendedora de TikTok Live un sistema simple para **cobrar seguro, saber dónde está cada prenda y entregar a tiempo**, sin cuadernos, chats interminables y pantallazos borrosos.",
     img: photos.emprendedoraCajas,
   },
   vision: {
@@ -558,8 +552,8 @@ export const nosotrosPage = {
   },
   growists: {
     subline: "¿Quién está detrás de Pling?",
-    title: { lead: "Pling está respaldada por", accent: "Growiststech" },
-    intro: "Pling es un producto de Growiststech, empresa de tecnología que diseña, desarrolla y financia productos digitales. Esto es lo que le da a Pling:",
+    title: { lead: "Pling está respaldada por", accent: "Growist" },
+    intro: "Pling es un producto de Growists, empresa de tecnología que diseña, desarrolla y financia productos digitales. Esto es lo que le da a Pling:",
     /** En móvil solo se muestra el nombre de cada aporte (sin la explicación). */
     bullets: [
       { label: "Estabilidad", text: "una empresa con estructura y visión a largo plazo detrás de cada tienda." },
@@ -567,8 +561,8 @@ export const nosotrosPage = {
       { label: "Respaldo tecnológico", text: "equipo de producto, ingeniería y soporte que acompaña a cada tienda." },
       { label: "Financiamiento", text: "inversión para que Pling crezca al ritmo de sus tiendas." },
     ],
-    link: { label: "Conocer Growiststech", href: parent.url },
-    logo: { src: "/logo/growists-color.png", width: 1600, height: 349, alt: "Growiststech" },
+    link: { label: "Conocer Growist", href: parent.url },
+    logo: { src: "/logo/growists-color.png", width: 1600, height: 349, alt: "Growists" },
     /** Lo que Growists le da a Pling: nodos con micro-información al pasar el ratón o enfocar. */
     nodes: [
       { id: "estabilidad", label: "Estabilidad", detail: "Estructura y visión a largo plazo" },
@@ -590,8 +584,8 @@ export const filosofiaPage = {
   ],
   borrador: true,
   hero: {
-    subline: "Cómo vender por TikTok Live en Bolivia",
-    title: { lead: "La venta en vivo ya es", accent: "la nueva vitrina" },
+    subline: "Cómo vender por TikTok Live en Latinoamérica",
+    title: { lead: "La venta por live ya es", accent: "la nueva vitrina" },
     text: "En Bolivia y Latinoamérica, miles de tiendas abren su live cada noche. **La cámara ya funciona; lo que falta es el sistema** que ordena todo lo demás.",
     stat: {
       value: 8.8,
@@ -626,7 +620,7 @@ export const filosofiaPage = {
   problemas: {
     subline: "Problemas al vender por TikTok Live",
     title: { lead: "Tres momentos de", accent: "caos", red: true },
-    alarm: "Así termina hoy un live en Bolivia. **Cada uno de estos momentos cuesta horas, dinero y compradoras**, y es justo lo que Pling vino a resolver.",
+    alarm: "Así termina hoy un live en Latinoamérica. **Cada uno de estos momentos cuesta horas, dinero y compradoras**, y es justo lo que Pling vino a resolver.",
     items: [
       {
         id: "inventario",
@@ -718,7 +712,7 @@ export const queHacePage = {
       intro: "Tú muestras la prenda frente a la cámara. Pling la pone a la venta, cobra y confirma cada pago.",
       features: [
         { id: "empezar", title: "Empieza el catálogo en vivo", text: "Abres el catálogo del día y **eliges qué prenda mostrar**. Todo tu inventario del live, a un toque.", img: screens.liveSeleccion },
-        { id: "aire", title: "La prenda sale al aire", text: "La prenda queda en vivo con su código, su precio y una cuenta regresiva. **Ves cuántas personas intentan comprarla** en ese momento.", img: screens.emisionCatalogo },
+        { id: "aire", title: "La prenda sale al aire", text: "A tu live se añade un sticker automático con su código. En Pling ves su precio y una cuenta regresiva. **Ves cuántas personas intentan comprarla** en ese momento.", img: screens.emisionCatalogo },
         { id: "pago", title: "Cobro QR validado por el banco", text: "La compradora paga por QR directo a tu cuenta y **el banco confirma el pago en tiempo real**. Suena el ¡Pling!: sin capturas ni comprobantes falsos.", img: screens.productoComprado },
         { id: "cambiar", title: "Cambia de prenda en un toque", text: "Pasas a la siguiente prenda sin cortar el live, con **el tiempo en vivo** y lo vendido siempre a la vista.", img: screens.liveEjecucion },
         { id: "cierre", title: "Cierra el live con todo registrado", text: "Al terminar ves el catálogo finalizado: **cada venta ya tiene compradora, pago y código**. No queda nada que anotar.", img: screens.catalogoFinalizado },
@@ -777,9 +771,9 @@ export const faqPage = {
       label: "Precios y cobro",
       items: [
         { q: "¿Cuánto cuesta Pling?", a: "Pagas por prenda vendida con crédito prepago. No hay mensualidad fija: si tu tienda no vende, no pagas." },
-        { q: "¿Qué es la tarifa Tienda Pionera?", a: "Es una tarifa preferente para las primeras tiendas que confían en Pling. Mantiene un precio por prenda más bajo mientras sigas activa." },
+        { q: "¿Qué es la tarifa Acceso anticipado?", a: "Es una tarifa preferente para las primeras tiendas que confían en Pling. Mantiene un precio por prenda más bajo mientras sigas activa." },
         { q: "¿Cómo recargo mi crédito?", a: "Desde la app, con una transferencia o un pago QR. El crédito se descuenta solo cuando una venta se confirma." },
-        { q: "¿Pling se queda con una parte de mis ventas?", a: "No. El dinero de cada venta va directo de la compradora a tu cuenta bancaria. Pling nunca custodia tu dinero." },
+        { q: "¿Pling se queda con una parte de mis ventas?", a: "No. El dinero de cada venta va directo de la compradora a tu cuenta bancaria. Pling no custodia tu dinero." },
       ],
     },
     {
@@ -795,7 +789,7 @@ export const faqPage = {
       id: "live",
       label: "Durante el live",
       items: [
-        { q: "¿Cómo compra una persona durante mi live?", a: "Dices el código de la prenda, la compradora la reserva y tiene 5 minutos para pagar por QR. Si no paga, la prenda vuelve a estar disponible." },
+        { q: "¿Cómo compra una persona durante mi live?", a: "Dices el código de la prenda, la compradora la reserva y tiene 5 minutos para pagar por QR. Si no paga, la prenda vuelve a estar disponible o pasa al siguiente comprador en la cola de espera." },
         { q: "¿Cómo sé que un pago QR es real?", a: "Pling valida cada pago con el banco en tiempo real. No dependes de capturas ni de comprobantes que se pueden editar." },
         { q: "¿Funciona con WhatsApp?", a: "Sí. La compradora recibe por WhatsApp el enlace para pagar y la confirmación de su compra." },
         { q: "¿Puedo usar Pling si vendo en Instagram o Facebook?", a: "Pling está pensado para TikTok Live, pero el código, el cobro y el despacho funcionan igual sin importar dónde muestres la prenda." },
@@ -805,7 +799,7 @@ export const faqPage = {
       id: "envios",
       label: "Envíos",
       items: [
-        { q: "¿Pling hace los envíos por mí?", a: "Pling no reparte paquetes: ordena tus envíos. Agrupa las prendas por compradora, te muestra qué sale hoy y te deja seguir cada paquete." },
+        { q: "¿Pling hace los envíos por mí?", a: "Pling no reparte paquetes: ordena tus envíos. Agrupa las prendas por compradora, te muestra qué sale hoy y te deja seguir cada paquete. Este esrvicio lo ofrecemos a través de aliados estratégicos. Contáctate para más información." },
         { q: "¿Puedo trabajar con mi propio delivery?", a: "Sí. Asignas cada envío a tu repartidor o empresa de confianza y actualizas su estado desde la app." },
         { q: "¿La compradora puede ver dónde está su paquete?", a: "Sí. Recibe un enlace de seguimiento con el estado de su envío." },
       ],
@@ -816,7 +810,7 @@ export const faqPage = {
       items: [
         { q: "¿Mis datos y los de mis compradoras están seguros?", a: "Usamos conexiones cifradas y accesos por persona. Solo tu equipo ve la información de tu tienda." },
         { q: "¿Puedo exportar mis ventas?", a: "Sí. Puedes descargar tus ventas, productos y envíos cuando lo necesites." },
-        { q: "¿Qué pasa si dejo de usar Pling?", a: "Tu crédito no usado y tus datos siguen siendo tuyos. Te ayudamos a exportarlos antes de cerrar tu cuenta." },
+        { q: "¿Qué pasa si dejo de usar Pling?", a: "Tu crédito no usado y tus datos siguen siendo tuyos. Te ayudamos a exportarlos antes de cerrar tu cuenta y te reintegramos tu crédito." },
       ],
     },
   ],
@@ -837,84 +831,3 @@ export const contactoPage = {
   growistsNote: parent.credit,
   back: { label: "Volver al inicio", href: routes.home },
 } as const;
-
-/**
- * Política de privacidad: BORRADOR genérico para maquetar. No es un texto
- * legal revisado; debe validarlo un abogado antes de publicarse como definitivo.
- */
-export const privacidadPage = {
-  meta: {
-    title: "Políticas de privacidad",
-    description: "Cómo Pling recopila, usa y protege los datos de las tiendas y de sus compradoras.",
-  },
-  breadcrumbs: [
-    { label: "Inicio", href: routes.home },
-    { label: "Políticas de privacidad", href: routes.privacidad },
-  ],
-  borrador: true,
-  notice: "Borrador pendiente de revisión legal.",
-  subline: "Política de privacidad de Pling",
-  title: { lead: "Políticas de", accent: "privacidad" },
-  updated: "Última actualización: 16 de octubre de 2026",
-  intro: "En Pling cuidamos la información de las tiendas que usan la plataforma y de las personas que les compran. Aquí explicamos qué datos tratamos, para qué y qué derechos tienes.",
-  sections: [
-    {
-      id: "responsable",
-      title: "Quién es responsable",
-      body: [`Pling es un producto creado por Growiststech, con domicilio en ${contact.city}. Para cualquier consulta sobre privacidad puedes escribirnos a ${contact.email}.`],
-    },
-    {
-      id: "datos",
-      title: "Qué datos recopilamos",
-      body: [
-        "De las tiendas: nombre, datos de contacto, cuenta bancaria para recibir pagos, catálogo de productos y registro de ventas y envíos.",
-        "De las compradoras: nombre, número de WhatsApp, dirección de entrega y el estado de sus pagos y pedidos.",
-        "Del uso del sitio y de la app: datos técnicos como tipo de dispositivo, navegador y páginas visitadas.",
-      ],
-    },
-    {
-      id: "uso",
-      title: "Para qué los usamos",
-      body: [
-        "Para prestar el servicio: identificar cada prenda, validar pagos QR, ordenar los envíos y avisar a la compradora del estado de su pedido.",
-        "Para dar soporte, mejorar la plataforma y cumplir obligaciones legales. No vendemos datos personales a terceros.",
-      ],
-    },
-    {
-      id: "pagos",
-      title: "Pagos",
-      body: ["Los pagos van directo de la compradora a la cuenta bancaria de la tienda. Pling no custodia ese dinero; solo recibe del banco la confirmación necesaria para validar cada pago."],
-    },
-    {
-      id: "compartir",
-      title: "Con quién los compartimos",
-      body: ["Solo con proveedores que nos ayudan a operar el servicio (alojamiento, mensajería y entidades bancarias para validar pagos), bajo acuerdos de confidencialidad, o cuando la ley lo exija."],
-    },
-    {
-      id: "conservacion",
-      title: "Cuánto tiempo los guardamos",
-      body: ["Mientras la cuenta de la tienda esté activa y durante el tiempo que exijan las obligaciones legales y contables. Después se eliminan o se anonimizan."],
-    },
-    {
-      id: "derechos",
-      title: "Tus derechos",
-      body: [`Puedes pedir acceso, corrección o eliminación de tus datos, y oponerte a ciertos usos, escribiendo a ${contact.email}. Te responderemos en un plazo razonable.`],
-    },
-    {
-      id: "seguridad",
-      title: "Seguridad",
-      body: ["Usamos conexiones cifradas, accesos individuales por persona y copias de seguridad. Ningún sistema es infalible, pero trabajamos para proteger tu información."],
-    },
-    {
-      id: "cookies",
-      title: "Cookies",
-      body: ["Este sitio informativo usa solo las cookies técnicas necesarias para funcionar. Si en el futuro usamos cookies de medición, lo indicaremos aquí."],
-    },
-    {
-      id: "cambios",
-      title: "Cambios en esta política",
-      body: ["Si actualizamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización."],
-    },
-  ],
-} as const;
-

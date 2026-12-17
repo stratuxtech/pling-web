@@ -17,8 +17,8 @@ const emojis: FloatingEmoji[] = [
   { e: "🏷️", x: "2%", y: "78%", depth: "far" },
 ];
 
-/** Antes de anotarse habla del premio; ya anotada, de compartir el código. */
-export function ListaHeader({ store }: { store?: string }) {
+/** Antes de anotarse habla del premio; ya anotada, de compartir el código (`anotada`). */
+export function ListaHeader({ anotada = false }: { anotada?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   usePointerVars(ref);
   const { done } = listaPage;
@@ -27,11 +27,18 @@ export function ListaHeader({ store }: { store?: string }) {
     <div ref={ref} className={styles.hero}>
       <Breadcrumbs items={listaPage.breadcrumbs} />
       <header className={styles.header}>
-        <Title as="h1" parts={store ? done.title : listaPage.title} className={styles.title} />
-        {store ? <p className={styles.thanks}>{done.thanks(store)}</p> : null}
+        <Title as="h1" parts={anotada ? done.title : listaPage.title} className={styles.title} />
         <p className={styles.intro}>
-          <Rich text={store ? done.intro : listaPage.intro} />
+          <Rich text={anotada ? done.intro : listaPage.intro} />
         </p>
+        {anotada ? (
+          <>
+            <p className={styles.bonus}>
+              <Rich text={done.bonus} />
+            </p>
+            <p className={styles.intro}>{done.notify}</p>
+          </>
+        ) : null}
       </header>
       <EmojiField items={emojis} className={styles.emojis} />
     </div>

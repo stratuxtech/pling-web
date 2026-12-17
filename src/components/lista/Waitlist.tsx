@@ -2,16 +2,14 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { listaPage, routes } from "@/content/site";
+import { routes } from "@/content/site";
 import { getServerSnapshot, getSnapshot, parse, subscribe, CODE_PATTERN } from "@/lib/waitlist";
 import { getLenis } from "@/components/motion/lenis";
-import { Rich } from "@/components/ui/Rich";
 import { ListaHeader } from "./ListaHeader";
 import { SignupForm } from "./SignupForm";
 import { Dashboard } from "./Dashboard";
 import styles from "./Lista.module.css";
 
-const { how } = listaPage;
 const validCode = new RegExp(`^${CODE_PATTERN}$`);
 
 /**
@@ -51,31 +49,12 @@ export function Waitlist() {
 
   return (
     <div ref={sectionRef}>
-      <ListaHeader store={store?.name} />
+      <ListaHeader anotada={Boolean(store)} />
       {store ? (
         <Dashboard store={store} />
       ) : (
         <div className={styles.signup}>
           <SignupForm key={ref} invite={{ code: ref, name: ref ? nameOf(ref) : "" }} onDone={onDone} />
-          <aside className={styles.how} aria-labelledby="lista-como">
-            <h2 id="lista-como" className={styles.howTitle}>
-              {how.title}
-            </h2>
-            <ol className={styles.howList}>
-              {how.steps.map((s, i) => (
-                <li key={s.id}>
-                  <span className={styles.num} aria-hidden>
-                    {i + 1}
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>
-                    <Rich text={s.text} />
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.hint}>{how.note}</p>
-          </aside>
         </div>
       )}
     </div>

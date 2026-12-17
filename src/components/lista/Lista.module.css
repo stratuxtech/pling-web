@@ -31,13 +31,19 @@
   color: var(--color-on-surface-variant);
 }
 
-.thanks {
+/* Gracias: la regla del premio, más grande que el resto del texto */
+.bonus {
+  max-width: 24ch;
   font-family: var(--font-display);
   font-weight: var(--font-weight-title);
-  font-size: var(--text-title-lg);
-  line-height: var(--text-title-lg--line-height);
+  font-size: var(--text-headline-md);
+  line-height: var(--text-headline-md--line-height);
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+.bonus strong {
   color: var(--color-primary);
-  overflow-wrap: anywhere;
+  font-weight: inherit;
 }
 
 .emojis {
@@ -78,18 +84,8 @@
 }
 
 .signup {
-  display: grid;
-  align-items: start;
-  gap: 3rem;
-  max-width: var(--container-narrow);
+  max-width: 32rem;
   margin: 0 auto;
-}
-
-@media (min-width: 64rem) {
-  .signup {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 4rem;
-  }
 }
 
 /* ── Formulario ───────────────────────────────────────────── */
@@ -100,7 +96,8 @@
   box-shadow: var(--shadow-glow-primary);
 }
 .formCard .label,
-.formCard .stepLabel {
+.formCard .stepLabel,
+.formCard .stepLabel strong {
   color: var(--color-on-primary);
 }
 .formCard .hint {
@@ -121,17 +118,6 @@
 }
 .formCard .input:user-invalid {
   box-shadow: inset 0 0 0 2px var(--color-error);
-}
-.formCard .chip span {
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7);
-  color: var(--color-on-primary);
-}
-.formCard .chip input:checked + span {
-  background: var(--color-white);
-  color: var(--color-primary-700);
-}
-.formCard .chip input:focus-visible + span {
-  outline-color: var(--color-white);
 }
 .formCard .back {
   color: var(--color-on-primary);
@@ -218,6 +204,31 @@ legend.label {
   box-shadow: inset 0 0 0 1.5px var(--color-error);
 }
 
+/* El código de quien invitó es lo primero: bloque propio, grande y con borde */
+.codeField {
+  gap: 0.625rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+.inviteLabel {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-title);
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg--line-height);
+  color: var(--color-on-primary);
+}
+.codeField .input {
+  min-height: 3.75rem;
+  font-size: var(--text-title-lg);
+  text-align: center;
+  text-transform: uppercase;
+}
+.codeField .input::placeholder {
+  text-transform: none;
+}
+
 .codeInput {
   font-family: var(--font-mono);
   letter-spacing: 0.2em;
@@ -229,43 +240,6 @@ legend.label {
 .hint {
   font-size: var(--text-body-md);
   color: var(--color-on-surface-variant);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip {
-  position: relative;
-  cursor: var(--cursor-pointer);
-}
-/* El radio sigue enfocable y validable: invisible, pero encima de su chip */
-.chip input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: var(--cursor-pointer);
-}
-.chip span {
-  display: block;
-  padding: 0.625rem 1rem;
-  border-radius: var(--radius-full);
-  box-shadow: inset 0 0 0 1.5px var(--color-neutral-300);
-  font-size: var(--text-body-md);
-  color: var(--color-on-surface);
-  pointer-events: none;
-  transition: background-color var(--duration-short) var(--ease-standard);
-}
-.chip input:checked + span {
-  background: var(--color-primary);
-  box-shadow: none;
-  color: var(--color-on-primary);
-}
-.chip input:focus-visible + span {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
 }
 
 .error {
@@ -297,50 +271,6 @@ legend.label {
   .submit {
     flex: 1;
   }
-}
-
-/* ── Así ganas ────────────────────────────────────────────── */
-.how {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.howTitle {
-  font-size: var(--text-headline-md);
-  line-height: var(--text-headline-md--line-height);
-}
-
-.howList {
-  display: grid;
-  gap: 1.5rem;
-}
-.howList li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 1rem;
-  row-gap: 0.25rem;
-}
-.howList h3 {
-  align-self: center;
-  font-size: var(--text-title-lg);
-  line-height: var(--text-title-lg--line-height);
-}
-.howList p {
-  grid-column: 2;
-  color: var(--color-on-surface-variant);
-  line-height: 1.6;
-}
-
-.num {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-container);
-  color: var(--color-primary-700);
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-title);
 }
 
 /* ── Gracias: código y QR para compartir ─────────────────── */

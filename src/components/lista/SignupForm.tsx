@@ -19,8 +19,6 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
   const [data, setData] = useState<Signup>({
     name: "",
     tiktok: "",
-    lives: "",
-    city: "",
     email: "",
     phone: "",
     invitedBy: invite.code,
@@ -49,7 +47,7 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
     onDone(data);
   };
 
-  const text = (key: "name" | "tiktok" | "city" | "email" | "phone", field: { label: string; placeholder: string; hint?: string }, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
+  const text = (key: "name" | "tiktok" | "email" | "phone", field: { label: string; placeholder: string; hint?: string }, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
     <label className={styles.field}>
       <span className={styles.label}>{field.label}</span>
       <input className={styles.input} name={key} value={data[key]} placeholder={field.placeholder} onChange={(e) => set(key, e.target.value)} {...extra} />
@@ -57,23 +55,9 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
     </label>
   );
 
-  const choice = (key: "lives", field: { label: string; options: readonly string[] }) => (
-    <fieldset className={styles.field}>
-      <legend className={styles.label}>{field.label}</legend>
-      <div className={styles.chips}>
-        {field.options.map((o) => (
-          <label key={o} className={styles.chip}>
-            <input type="radio" name={key} value={o} required checked={data[key] === o} onChange={() => set(key, o)} />
-            <span>{o}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-
   const codeField = (
-    <label className={styles.field}>
-      <span className={styles.label}>{form.code.label}</span>
+    <label className={`${styles.field} ${styles.codeField}`}>
+      <span className={styles.inviteLabel}>{form.code.label}</span>
       <input
         className={`${styles.input} ${styles.codeInput}`}
         name="invitedBy"
@@ -116,8 +100,6 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
             {codeField}
             {text("name", form.store, { required: true, maxLength: 40, pattern: ".*\\S.*", autoComplete: "organization" })}
             {text("tiktok", form.tiktok, { required: true, maxLength: 120, pattern: ".*\\S.*", autoCapitalize: "none", autoCorrect: "off" })}
-            {choice("lives", form.lives)}
-            {text("city", form.city, { maxLength: 40, autoComplete: "address-level2" })}
           </>
         ) : (
           <>

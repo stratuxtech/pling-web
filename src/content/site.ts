@@ -853,23 +853,12 @@ export const listaPage = {
   /** Antes de anotarse: va directo a lo que se gana. */
   title: { lead: "Agrégate a la lista de espera", accent: "y gana 1 mes gratis" },
   intro: "Por cada tienda que se anote con tu código, **ganas 1 semana más**. Te avisamos por correo.",
-  how: {
-    title: "Así ganas",
-    steps: [
-      { id: "anotate", title: "Agrégate", text: "Son 2 pasos cortos. Ganas **1 mes gratis** de Pling." },
-      { id: "comparte", title: "Comparte tu código", text: "Mándalo por WhatsApp o guarda tu QR." },
-      { id: "suma", title: "Suma semanas", text: "**+1 semana gratis** por cada tienda que se anote con tu código." },
-    ],
-    note: "Hasta 8 semanas extra. Tu mes y tus semanas empiezan a correr cuando Pling abra para tu tienda.",
-  },
   form: {
     stepLabel: (n: number, total: number) => `Paso ${n} de ${total}`,
     steps: ["Tu tienda", "Dónde te avisamos"],
-    code: { label: "¿Quién te invitó? (opcional)", placeholder: "Código, ej. A7K2QD", hint: "Son 6 letras y números." },
+    code: { label: "¿Quién te invitó? (opcional)", placeholder: "A7K2QD", hint: "Escribe el código de 6 letras y números que te pasaron." },
     store: { label: "Nombre de la tienda", placeholder: "Ej. Moda Ana" },
     tiktok: { label: "Usuario de TikTok o link de tu live", placeholder: "@tutienda o link de tu live" },
-    lives: { label: "¿Cuántos lives haces por semana?", options: ["Todavía ninguno", "1 a 2", "3 a 5", "Más de 5"] },
-    city: { label: "Ciudad (opcional)", placeholder: "Ej. Santa Cruz" },
     email: { label: "Correo", placeholder: "tu@correo.com", hint: "Aquí te avisamos cuando ganes semanas." },
     phone: { label: "WhatsApp", placeholder: "Ej. 70000000" },
     invitedBy: (name: string) => `Te invitó ${name}`,
@@ -882,8 +871,9 @@ export const listaPage = {
   /** Página de gracias: lo importante es compartir el código o el QR. */
   done: {
     title: { lead: "Comparte tu código", accent: "y gana semanas gratis" },
-    thanks: (store: string) => `¡Gracias, ${store}!`,
-    intro: "Ya tienes **1 mes de Pling gratis**. Por cada tienda que se anote con tu código, ganas **1 semana más** y te avisamos por correo.",
+    intro: "Ya tienes **1 mes de Pling gratis**.",
+    bonus: "Por cada tienda que **use tu código**, ganas **1 semana más**.",
+    notify: "Te avisamos por correo.",
     codeTitle: "Tu código",
     copy: "Copiar código",
     copied: "Código copiado",

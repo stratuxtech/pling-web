@@ -7,8 +7,6 @@ export type Signup = {
   name: string;
   /** Usuario de TikTok o link del live (texto libre). */
   tiktok: string;
-  lives: string;
-  city: string;
   email: string;
   phone: string;
   /** Código de quien invitó (vacío si llegó sola). */

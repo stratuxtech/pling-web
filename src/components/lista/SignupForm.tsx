@@ -10,7 +10,7 @@ import styles from "./Lista.module.css";
 const { form } = listaPage;
 
 /**
- * Onboarding en 3 pasos. Solo se monta el paso actual, así la validación nativa
+ * Onboarding en 2 pasos. Solo se monta el paso actual, así la validación nativa
  * del navegador revisa únicamente lo que se ve; las respuestas viven en estado.
  */
 export function SignupForm({ invite, onDone }: { invite: { code: string; name: string }; onDone: (signup: Signup) => void }) {
@@ -19,9 +19,7 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
   const [data, setData] = useState<Signup>({
     name: "",
     tiktok: "",
-    sells: "",
     lives: "",
-    sales: "",
     city: "",
     email: "",
     phone: "",
@@ -59,7 +57,7 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
     </label>
   );
 
-  const choice = (key: "sells" | "lives" | "sales", field: { label: string; options: readonly string[] }) => (
+  const choice = (key: "lives", field: { label: string; options: readonly string[] }) => (
     <fieldset className={styles.field}>
       <legend className={styles.label}>{field.label}</legend>
       <div className={styles.chips}>
@@ -73,8 +71,26 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
     </fieldset>
   );
 
+  const codeField = (
+    <label className={styles.field}>
+      <span className={styles.label}>{form.code.label}</span>
+      <input
+        className={`${styles.input} ${styles.codeInput}`}
+        name="invitedBy"
+        value={data.invitedBy}
+        placeholder={form.code.placeholder}
+        pattern={CODE_PATTERN}
+        maxLength={6}
+        autoCapitalize="characters"
+        autoComplete="off"
+        onChange={(e) => set("invitedBy", e.target.value.toUpperCase().trim())}
+      />
+      <span className={styles.hint}>{form.code.hint}</span>
+    </label>
+  );
+
   return (
-    <form className={styles.card} onSubmit={submit}>
+    <form className={`${styles.card} ${styles.formCard}`} onSubmit={submit}>
       {invite.code ? (
         <p className={styles.invite}>
           <IconSpark className="size-4" />
@@ -97,35 +113,16 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
         <legend className="sr-only">{form.steps[step]}</legend>
         {step === 0 ? (
           <>
+            {codeField}
             {text("name", form.store, { required: true, maxLength: 40, pattern: ".*\\S.*", autoComplete: "organization" })}
-            {text("tiktok", form.tiktok, { maxLength: 30 })}
-            {choice("sells", form.sells)}
-          </>
-        ) : step === 1 ? (
-          <>
+            {text("tiktok", form.tiktok, { required: true, maxLength: 120, pattern: ".*\\S.*", autoCapitalize: "none", autoCorrect: "off" })}
             {choice("lives", form.lives)}
-            {choice("sales", form.sales)}
             {text("city", form.city, { maxLength: 40, autoComplete: "address-level2" })}
           </>
         ) : (
           <>
             {text("email", form.email, { required: true, type: "email", autoComplete: "email" })}
             {text("phone", form.phone, { required: true, type: "tel", inputMode: "tel", pattern: "[0-9+ ]{7,16}", autoComplete: "tel" })}
-            <label className={styles.field}>
-              <span className={styles.label}>{form.code.label}</span>
-              <input
-                className={`${styles.input} ${styles.codeInput}`}
-                name="invitedBy"
-                value={data.invitedBy}
-                placeholder={form.code.placeholder}
-                pattern={CODE_PATTERN}
-                maxLength={6}
-                autoCapitalize="characters"
-                autoComplete="off"
-                onChange={(e) => set("invitedBy", e.target.value.toUpperCase().trim())}
-              />
-              <span className={styles.hint}>{form.code.hint}</span>
-            </label>
           </>
         )}
       </fieldset>
@@ -143,7 +140,7 @@ export function SignupForm({ invite, onDone }: { invite: { code: string; name: s
             {form.back}
           </button>
         ) : null}
-        <button type="submit" className={`${button.btn} ${button.primary} ${button.lg} ${styles.submit}`}>
+        <button type="submit" className={`${button.btn} ${button.inverse} ${button.lg} ${styles.submit}`}>
           <span className={button.face}>
             {last ? form.submit : form.next}
             <IconArrowRight className="size-5" />

@@ -111,3 +111,11 @@ export async function drawTicket({ store, code, url }: { store: string; code: st
 
   return canvas.toDataURL("image/png");
 }
+
+/** Solo el QR (SVG nítido a cualquier tamaño) para mostrarlo en pantalla. */
+export function qrSvg(url: string): string {
+  const qr = qrcode(0, "M");
+  qr.addData(url);
+  qr.make();
+  return `data:image/svg+xml;utf8,${encodeURIComponent(qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true }))}`;
+}

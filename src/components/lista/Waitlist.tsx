@@ -3,14 +3,15 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { listaPage, routes } from "@/content/site";
-import { getServerSnapshot, getSnapshot, parse, subscribe, CODE_PATTERN, type Signup } from "@/lib/waitlist";
+import { getServerSnapshot, getSnapshot, parse, subscribe, CODE_PATTERN } from "@/lib/waitlist";
 import { getLenis } from "@/components/motion/lenis";
 import { Rich } from "@/components/ui/Rich";
+import { ListaHeader } from "./ListaHeader";
 import { SignupForm } from "./SignupForm";
 import { Dashboard } from "./Dashboard";
 import styles from "./Lista.module.css";
 
-const { how, done } = listaPage;
+const { how } = listaPage;
 const validCode = new RegExp(`^${CODE_PATTERN}$`);
 
 /**
@@ -27,11 +28,10 @@ export function Waitlist() {
   const current = data.stores.find((s) => s.code === data.current);
   const nameOf = (c: string) => data.stores.find((s) => s.code === c)?.name ?? (c === ref ? (params.get("de") ?? "").slice(0, 40) : "");
 
-  const [notified, setNotified] = useState("");
   const [justDone, setJustDone] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  // Al terminar el formulario: subir al premio y anunciarlo
+  // Al terminar el formulario: subir al código y anunciarlo
   useEffect(() => {
     const el = sectionRef.current;
     if (!justDone || !el) return;
@@ -41,17 +41,19 @@ export function Waitlist() {
     el.querySelector<HTMLElement>("[data-done-title]")?.focus({ preventScroll: true });
   }, [justDone]);
 
-  const onDone = (signup: Signup) => {
-    setNotified(signup.invitedBy ? nameOf(signup.invitedBy) || done.notifiedFallback : "");
+  const onDone = () => {
     setJustDone(true);
     // El código ya se usó: sin él, recargar muestra el panel
     if (params.has("ref")) window.history.replaceState(null, "", routes.lista);
   };
 
+  const store = current && !ref ? current : null;
+
   return (
     <div ref={sectionRef}>
-      {current && !ref ? (
-        <Dashboard store={current} notified={notified} />
+      <ListaHeader store={store?.name} />
+      {store ? (
+        <Dashboard store={store} />
       ) : (
         <div className={styles.signup}>
           <SignupForm key={ref} invite={{ code: ref, name: ref ? nameOf(ref) : "" }} onDone={onDone} />

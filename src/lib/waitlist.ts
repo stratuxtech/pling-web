@@ -1,14 +1,13 @@
 /**
- * Lista de espera SIN backend (prototipo): todo vive en localStorage. Los
- * referidos cuentan de verdad entre tiendas anotadas en el mismo navegador;
- * entre dispositivos distintos se muestran con la simulación de demo.
+ * Lista de espera SIN backend (prototipo): todo vive en localStorage. Aquí solo
+ * se guarda la tienda y quién la invitó; el conteo de referidos y los avisos por
+ * correo los haría el backend real, por eso la web no los muestra.
  */
 export type Signup = {
   name: string;
+  /** Usuario de TikTok o link del live (texto libre). */
   tiktok: string;
-  sells: string;
   lives: string;
-  sales: string;
   city: string;
   email: string;
   phone: string;
@@ -16,7 +15,7 @@ export type Signup = {
   invitedBy: string;
 };
 
-export type Store = Signup & { code: string; referrals: string[] };
+export type Store = Signup & { code: string };
 
 export type Waitlist = { current: string | null; stores: Store[] };
 
@@ -83,18 +82,11 @@ export function register(signup: Signup): boolean {
   const email = signup.email.trim().toLowerCase();
   if (data.stores.some((s) => s.email === email)) return false;
 
-  const store: Store = { ...signup, name: signup.name.trim(), email, code: newCode(data.stores), referrals: [] };
-  data.stores.find((s) => s.code === store.invitedBy)?.referrals.push(store.name);
+  const store: Store = { ...signup, name: signup.name.trim(), email, code: newCode(data.stores) };
   data.stores.push(store);
   data.current = store.code;
   save(data);
   return true;
-}
-
-export function addReferral(code: string, friend: string) {
-  const data = parse(getSnapshot());
-  data.stores.find((s) => s.code === code)?.referrals.push(friend);
-  save(data);
 }
 
 /** Vuelve al formulario sin borrar las tiendas anotadas. */

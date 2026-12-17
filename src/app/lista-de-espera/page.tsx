@@ -24,9 +24,15 @@ export default function Page() {
       <Navbar />
       <main id="contenido">
         <div className={styles.page}>
-          <ListaHeader />
-          {/* El enlace de invitación se lee en el navegador */}
-          <Suspense fallback={<div style={{ minHeight: "32rem" }} />}>
+          {/* El enlace de invitación se lee en el navegador; mientras, el h1 ya viene en el HTML */}
+          <Suspense
+            fallback={
+              <>
+                <ListaHeader />
+                <div style={{ minHeight: "32rem" }} />
+              </>
+            }
+          >
             <Waitlist />
           </Suspense>
         </div>

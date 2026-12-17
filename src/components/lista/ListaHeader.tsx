@@ -3,11 +3,10 @@
 import { useRef } from "react";
 import { listaPage } from "@/content/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Subline, Title } from "@/components/ui/Title";
+import { Title } from "@/components/ui/Title";
 import { Rich } from "@/components/ui/Rich";
 import { EmojiField, type FloatingEmoji } from "@/components/ornaments/EmojiField";
 import { usePointerVars } from "@/components/motion/usePointerVars";
-import { IconStore } from "@/components/icons";
 import styles from "./Lista.module.css";
 
 /* Solo en la periferia: nada flota sobre el texto */
@@ -18,20 +17,20 @@ const emojis: FloatingEmoji[] = [
   { e: "🏷️", x: "2%", y: "78%", depth: "far" },
 ];
 
-export function ListaHeader() {
+/** Antes de anotarse habla del premio; ya anotada, de compartir el código. */
+export function ListaHeader({ store }: { store?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   usePointerVars(ref);
+  const { done } = listaPage;
 
   return (
     <div ref={ref} className={styles.hero}>
       <Breadcrumbs items={listaPage.breadcrumbs} />
       <header className={styles.header}>
-        <Subline as="h1" icon={<IconStore />}>
-          {listaPage.subline}
-        </Subline>
-        <Title as="p" parts={listaPage.title} className={styles.title} />
+        <Title as="h1" parts={store ? done.title : listaPage.title} className={styles.title} />
+        {store ? <p className={styles.thanks}>{done.thanks(store)}</p> : null}
         <p className={styles.intro}>
-          <Rich text={listaPage.intro} />
+          <Rich text={store ? done.intro : listaPage.intro} />
         </p>
       </header>
       <EmojiField items={emojis} className={styles.emojis} />

@@ -311,3 +311,17 @@
     display: none;
   }
 }
+
+/* Con 7 enlaces, en escritorios angostos cada uno va en una sola línea y más junto */
+.link {
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .bar {
+    gap: 0.5rem;
+  }
+  .link {
+    padding-inline: 0.375rem;
+  }
+}

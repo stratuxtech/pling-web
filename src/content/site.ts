@@ -72,6 +72,7 @@ export const routes = {
   contacto: "/contacto",
   privacidad: "/politicas-de-privacidad",
   terminos: "/terminos-de-servicio",
+  lista: "/lista-de-espera",
 } as const;
 
 export type Action =
@@ -96,6 +97,7 @@ export const navbar = {
     { label: "Nosotros", href: routes.nosotros },
     { label: "Filosofía", href: routes.filosofia },
     { label: "FAQ", href: routes.faq },
+    { label: "Lista de espera", href: routes.lista },
   ],
   cta: ctas.probar,
   /** Menú móvil a pantalla completa: botón grande a la portada. */
@@ -331,6 +333,7 @@ export const footer = {
     { label: "Nosotros", href: routes.nosotros },
     { label: "Filosofía", href: routes.filosofia },
     { label: "FAQ", href: routes.faq },
+    { label: "Lista de espera", href: routes.lista },
     { label: "Política de privacidad", href: routes.privacidad },
     { label: "Términos de servicio", href: routes.terminos },
   ],
@@ -830,4 +833,89 @@ export const contactoPage = {
   dataTitle: "Datos de la empresa",
   growistsNote: parent.credit,
   back: { label: "Volver al inicio", href: routes.home },
+} as const;
+
+/**
+ * Lista de espera (rama web-traccion-pling): capta a las tiendas que todavía no
+ * son el nicho. Premio: 1 mes gratis al anotarse y 1 semana más por cada tienda
+ * invitada. Sin backend: los datos viven en el navegador (ver lib/waitlist.ts).
+ */
+export const listaPage = {
+  meta: {
+    title: "Lista de espera",
+    description: "Anota tu tienda en la lista de espera de Pling: ganas 1 mes gratis y 1 semana más por cada tienda que invites.",
+  },
+  breadcrumbs: [
+    { label: "Inicio", href: routes.home },
+    { label: "Lista de espera", href: routes.lista },
+  ],
+  borrador: true,
+  subline: "Lista de espera de Pling para vender por TikTok Live",
+  title: { lead: "Tu tienda también", accent: "tiene su lugar" },
+  intro: "Estamos abriendo Pling por tandas. **Anótate, gana 1 mes gratis** y suma 1 semana más por cada tienda que invites.",
+  reward: { baseMonths: 1, weeksPerReferral: 1, maxExtraWeeks: 8 },
+  how: {
+    title: "Así ganas",
+    steps: [
+      { id: "anotate", title: "Anota tu tienda", text: "Son 3 pasos cortos. Ganas **1 mes gratis** de Pling." },
+      { id: "comparte", title: "Comparte tu código", text: "Descarga tu tarjeta con QR y mándala a otras tiendas." },
+      { id: "suma", title: "Suma semanas", text: "**+1 semana gratis** por cada tienda que se anote. Te avisamos por correo." },
+    ],
+    note: "Hasta 8 semanas extra. Tu mes y tus semanas empiezan a correr cuando Pling abra para tu tienda.",
+  },
+  form: {
+    stepLabel: (n: number, total: number) => `Paso ${n} de ${total}`,
+    steps: ["Tu tienda", "Cómo vendes", "Dónde te avisamos"],
+    store: { label: "Nombre de tu tienda", placeholder: "Ej. Moda Ana" },
+    tiktok: { label: "Tu usuario de TikTok (opcional)", placeholder: "@tutienda" },
+    sells: { label: "¿Qué vendes?", options: ["Ropa", "Maquillaje", "Accesorios", "Calzado", "Otra cosa"] },
+    lives: { label: "¿Cuántos lives haces por semana?", options: ["Todavía ninguno", "1 a 2", "3 a 5", "Más de 5"] },
+    sales: { label: "¿Cuántas ventas haces por semana?", options: ["Menos de 20", "20 a 80", "80 a 300", "Más de 300"] },
+    city: { label: "Ciudad (opcional)", placeholder: "Ej. Santa Cruz" },
+    email: { label: "Correo", placeholder: "tu@correo.com", hint: "Aquí te avisamos cuando abramos y cuando ganes semanas." },
+    phone: { label: "WhatsApp", placeholder: "Ej. 70000000" },
+    code: { label: "Código de quien te invitó (opcional)", placeholder: "Ej. A7K2QD", hint: "Son 6 letras y números." },
+    invitedBy: (name: string) => `Te invitó ${name}`,
+    invitedByCode: (code: string) => `Te invitaron con el código ${code}`,
+    back: "Atrás",
+    next: "Continuar",
+    submit: "Reservar mi lugar",
+    duplicate: "Ese correo ya está en la lista.",
+  },
+  done: {
+    title: (store: string) => `¡Listo, ${store}! Ya estás en la lista`,
+    notified: (name: string) => `Le avisamos por correo a ${name} que te anotaste con su código.`,
+    notifiedFallback: "la tienda que te invitó",
+    rewardTitle: "Tu premio",
+    rewardMonth: "1 mes gratis",
+    rewardWeeks: (n: number) => (n === 1 ? "+ 1 semana" : `+ ${n} semanas`),
+    total: (weeks: number) => (weeks ? `1 mes y ${weeks === 1 ? "1 semana" : `${weeks} semanas`} gratis` : "1 mes gratis"),
+    perReferral: "+1 semana",
+    progress: (n: number, max: number) => `${n} de ${max} semanas extra`,
+    maxed: "Llegaste al máximo de semanas extra.",
+    codeTitle: "Tu código",
+    copy: "Copiar enlace",
+    copied: "Enlace copiado",
+    share: "Enviar por WhatsApp",
+    shareText: (store: string, url: string) => `Te invito a la lista de espera de Pling para vender por TikTok Live. Anótate y gana 1 mes gratis: ${url} (invita ${store})`,
+    cardTitle: "Tu tarjeta para compartir",
+    cardAlt: (code: string) => `Tarjeta de invitación con código QR y código ${code}`,
+    download: "Descargar tarjeta",
+    card: { invites: "te invita a la lista de espera", gift: "Anótate y gana 1 mes gratis", scan: "Escanéalo o usa el código", footer: "Vende por Live. Cobra seguro. Entrega en orden." },
+    referralsTitle: "Tiendas que invitaste",
+    referralsEmpty: "Todavía ninguna. Comparte tu tarjeta.",
+    simulate: "Demo: simular que una tienda usa mi código",
+    simulatedStores: ["Boutique Luna", "Kari Store", "Moda Vale", "Closet Sofi", "La Percha", "Bella Tienda", "Tienda Nico", "Estilo Mía"],
+    again: "Anotar otra tienda",
+  },
+  email: {
+    previewTitle: "Así te avisamos por correo",
+    from: "Pling <hola@pling.com.bo>",
+    fromLabel: "De",
+    toLabel: "Para",
+    subject: "¡Ganaste 1 semana gratis de Pling!",
+    subjectMax: "Otra tienda se anotó con tu código",
+    body: (store: string, friend: string, total: string) => `Hola, ${store}: ${friend} se anotó en la lista con tu código. Ahora tienes ${total} de Pling para cuando abramos.`,
+    exampleFriend: "una tienda amiga",
+  },
 } as const;
